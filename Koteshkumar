@@ -1,10 +1,5 @@
 pipeline {
     agent none
-    parameters {
-        string(name: 'NAME', defaultValue: 'Kotesh', description: 'Your name')
-        choice(name: 'ENV', choices: ['dev', 'test', 'prod'], description: 'Where to deploy')
-        booleanParam(name: 'DEPLOY', defaultValue: true, description: 'Run deploy?')
-    }
     triggers {
         cron('''TZ=Europe/Berlin
 H 9 * * 1-5''')
