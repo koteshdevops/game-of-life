@@ -18,9 +18,16 @@ H 9 * * 1-5''')
             }
         }
         stage('build') {
-            agent { label 'MAVEN || MAVEN_JDK8' }
-            steps { sh 'mvn --version' }
-        }
+    agent { label 'MAVEN || MAVEN_JDK8' }
+    environment {
+        JAVA_HOME = '/usr/lib/jvm/java-8-openjdk-amd64'
+    }
+    steps {
+        sh 'mvn --version'
+        sh 'mvn clean package'
+        archiveArtifacts artifacts: '**/target/*.war'
+    }
+}
         stage('deploy') {
             when { expression { params.DEPLOY } }
             agent { label 'k8s && developer' }
