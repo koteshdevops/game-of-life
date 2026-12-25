@@ -16,7 +16,7 @@ pipeline {
         stage('deploy') {
             agent { label 'k8s && developer' }
             steps {
-                sh 'kubectl --version client'
+                sh 'kubectl version --client'
             }
         }
     }
